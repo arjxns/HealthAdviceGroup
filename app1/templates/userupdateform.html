@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% include 'navbar.html' %}
+
+<div class="container" style="padding-top: 150px; padding-bottom: 100px;">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="text-center">Update Profile</h2>
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    <form method="POST" class="form-group" id="updateForm">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <input type="text" name="username" class="form-control" placeholder="Username" value="{{ form.username.value|default:'' }}" required>
+                            {% if form.username.errors %}
+                                <div class="errorlist">{{ form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="text" name="first_name" class="form-control" placeholder="First Name" value="{{ form.first_name.value|default:'' }}" required>
+                            {% if form.first_name.errors %}
+                                <div class="errorlist">{{ form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="text" name="last_name" class="form-control" placeholder="Last Name" value="{{ form.last_name.value|default:'' }}" required>
+                            {% if form.last_name.errors %}
+                                <div class="errorlist">{{ form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="email" name="email" class="form-control" placeholder="Email" value="{{ form.email.value|default:'' }}" required>
+                            {% if form.email.errors %}
+                                <div class="errorlist">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="password" name="current_password" class="form-control" placeholder="Current Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'endpage.html' %}
+{% endblock content %}
+{% block javascript %}
+<script>
+    window.setTimeout(function() {
+        $(".alert").fadeTo(500, 0).slideUp(500, function(){
+            $(this).remove(); 
+        });
+    }, 2000);
+</script>
+{% endblock javascript %}

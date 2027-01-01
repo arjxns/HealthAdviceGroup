@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>View All Contacts</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Message</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for contact in contacts %}
+      <tr>
+        <td>{{ contact.first_name }}</td>
+        <td>{{ contact.last_name }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.phone_num }}</td>
+        <td>{{ contact.message }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No contacts found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

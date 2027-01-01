@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{%include 'navbar.html'%}
+    <div class="alert alert-success d-flex align-items-center justify-content-center" style="height: 100vh;">
+        <div>
+            Record changes made successfully. <a href="{% url 'combined_view' %}">Click here</a> to return to the admin page.
+        </div>
+    </div>
+{%include 'endpage.html'%}
+{% endblock %}

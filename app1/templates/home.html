@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/font.css' %}">
+  <style>
+    .carousel-padding {
+      padding-top: 10px; /* Adjust as needed */
+    }
+    .carousel-img {
+      height: 200px; /* Adjust as needed */
+      width: 200px;
+      object-fit: cover;
+    }
+
+    .content-padding {
+      padding-top: 100px; /* Adjust as needed */
+    }
+
+    .carousel-control-prev, .carousel-control-next {
+      width: 5%; /* Adjust as needed */
+    }
+    .carousel-control-prev {
+      margin-left: -5%; /* Adjust as needed */
+    }
+    .carousel-control-next {
+      margin-right: -5%; /* Adjust as needed */
+    }
+
+    .card-container {
+      overflow: auto;
+      max-height: 500px; /* Adjust as needed */
+    }
+
+
+    .endpage-container {
+      padding-top: 100px; /* Adjust as needed */
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container-fluid content-padding">
+    
+      <div class="container-fluid position-relative">
+       
+        <div class="row pt-1">
+              <div class="col-12">
+                {% include 'navbar.html' %}  
+              </div>
+        </div>
+
+        <h1 class="mt-4 text-center">Health Advice Group</h1>
+        <p class="text-center">
+          
+          Welcome to Health Advice Group, your one-stop destination for holistic health empowerment! Our platform goes beyond conventional health guidance by providing personalized risk assessments tailored to your individual profile. Stay ahead of the curve with real-time weather and air quality checks, ensuring you navigate your environment with confidence.
+
+          Delve into our treasure trove of informative articles, meticulously crafted to equip you with the latest insights and strategies for a healthier lifestyle. Join us in our mission to empower individuals with the knowledge and tools necessary to make informed decisions that positively impact both their health and the world around them. Explore Health Advice Group today and embark on a journey towards a healthier, more informed you!
+        </p>
+        <div class="text-center">
+          <a href="{% url 'about_us' %}" class="btn btn-primary redirect-button">Click here to read more about us</a>
+      </div>
+
+        <h2 class="mt-4 text-center">Recommended articles</h2>
+        <div id="carouselExampleIndicators" class="carousel slide carousel-padding" data-bs-ride="carousel" data-bs-interval="5000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <!-- Article 1 -->
+                <div class="col">
+                  <a href="{% url 'asthma_article' %}">
+                    <div class="card bg-dark text-black">
+                      <img class="card-img carousel-img" src="{% static 'images/asthma.png' %}" alt="Dealing With Asthma">
+                      <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                        <h5 class="card-title text-center">Dealing With Asthma<br><small>Click to read more</small></h5>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <!-- Article 2 -->
+                <div class="col">
+                  <a href="{% url 'extremeweather_article' %}">
+                    <div class="card bg-dark text-black">
+                      <img class="card-img carousel-img" src="{% static 'images/extremeweather.png' %}" alt="Dealing With Extreme Weather">
+                      <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                        <h5 class="card-title text-center">Dealing With Extreme Weather<br><small>Click to read more</small></h5>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+                <!-- Article 3 -->
+                <div class="col">
+                  <a href="{% url 'environmentalconditions_article' %}">
+                    <div class="card bg-dark text-black">
+                      <img class="card-img carousel-img" src="{% static 'images/environmentalconditions.png' %}" alt="Dealing With Environmental Conditions">
+                      <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                        <h5 class="card-title text-center">Dealing With Environmental Conditions<br><small>Click to read more</small></h5>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- More slides here -->
+            <!-- Slide 2 -->
+              <div class="carousel-item">
+                <div class="row">
+                  <!-- Article 4 -->
+                  <div class="col">
+                    <a href="{% url 'airquality_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/airquality.png' %}" alt="Air Quality">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Air Quality<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <!-- Article 5 -->
+                  <div class="col">
+                    <a href="{% url 'healthyliving_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/healthyliving.png' %}" alt="Healthy Living">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Healthy Eating<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <!-- Article 6 -->
+                  <div class="col">
+                    <a href="{% url 'hospitals_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/hospitals.png' %}" alt="Hospitals">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Hospitals<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 -->
+              <div class="carousel-item">
+                <div class="row">
+                  <!-- Article 7 -->
+                  <div class="col">
+                    <a href="{% url 'bookingappointments_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/bookingappointments.png' %}" alt="Booking Appointments">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Booking Appointments<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <!-- Article 8 -->
+                  <div class="col">
+                    <a href="{% url 'fitness_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/fitness.png' %}" alt="Fitness">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Fitness<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <!-- Article 9 -->
+                  <div class="col">
+                    <a href="{% url 'healthyeating_article' %}">
+                      <div class="card bg-dark text-black">
+                        <img class="card-img carousel-img" src="{% static 'images/healthyeating.png' %}" alt="Healthy Eating">
+                        <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                          <h5 class="card-title text-center">Healthy Eating<br><small>Click to read more</small></h5>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only"></span>
+          </a>
+          <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only"></span>
+          </a>
+        </div> <!-- carousel ending tag -->
+        <h2 class="mt-4 text-center">What We Offer</h2>
+        <p class="text-center">
+            Book home risk assessments and check weather and air quality using our top of the range tracking technology.
+        </p>
+
+        <div class="row card-container">
+          <div class="col">
+            <div class="card">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h5 class="card-title text-center">Book Assessment</h5>
+                    <p class="card-text text-center">Get the latest air quality updates.</p>
+                    {% if user.is_authenticated %}
+                        <div class="d-flex justify-content-center">
+                            <a href="{%url 'risk_assessment'%}" class="btn btn-primary">Book Risk Assessment</a>
+                        </div>
+                    {% else %}
+                        <div class="d-flex justify-content-center">
+                            <a href="{% url 'login' %}" class="btn btn-primary">Log in to boook assessment</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col">
+          <div class="card">
+              <div class="card-body d-flex flex-column justify-content-center">
+                  <h5 class="card-title text-center">Weather</h5>
+                  <p class="card-text text-center">Get the latest weather updates.</p>
+                  {% if user.is_authenticated %}
+                      <div class="d-flex justify-content-center">
+                          <a href="{% url 'weather_tracker' %}" class="btn btn-primary">Check Weather</a>
+                      </div>
+                  {% else %}
+                      <div class="d-flex justify-content-center">
+                          <a href="{% url 'login' %}" class="btn btn-primary">Log in to view</a>
+                      </div>
+                  {% endif %}
+              </div>
+          </div>
+      </div>
+      <div class="col">
+        <div class="card">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title text-center">Air Quality</h5>
+                <p class="card-text text-center">Get the latest air quality updates.</p>
+                {% if user.is_authenticated %}
+                    <div class="d-flex justify-content-center">
+                        <a href="{% url 'airquality_tracker' %}" class="btn btn-primary">Check Air Quality</a>
+                    </div>
+                {% else %}
+                    <div class="d-flex justify-content-center">
+                        <a href="{% url 'login' %}" class="btn btn-primary">Log in to view</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+      </div>
+
+      <div class="d-flex justify-content-center mt-5">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/xWoyhpZlIyI?si=Yw2zrjbRVvEp9GrT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+      <div class="endpage-container">
+        {% include 'endpage.html' %}
+      </div>
+</body>
+</html>
+{% endblock content %}

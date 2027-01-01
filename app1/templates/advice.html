@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .card-img-top {
+      height: 200px;  /* Adjust as needed */
+      object-fit: cover;  /* This will crop the image to fit the dimensions */
+    }
+</style>
+{% include 'navbar.html' %}
+
+<div class="container mt-5 pt-5 pb-5"> <!-- Add pt-5 and pb-5 to add padding to the top and bottom -->
+    <h1 class="mt-5 mb-5 text-center">Advice Articles</h1> <!-- Add text-center to center the heading -->
+    <p class="text-center">Feel free to read through some of our articles provided below</p>
+
+    <div class="row">
+      {% for article in articles %}
+        <div class="col-sm-4 mb-4">
+          <div class="card">
+            <img class="card-img-top" src="{% static article.img %}" alt="{{ article.title }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ article.title }}</h5>
+              <p class="card-text">{{ article.desc }}</p>
+              <a href="{{ article.link }}" class="btn btn-primary">Read More</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Add this code after your existing code -->
+    <div class="d-flex justify-content-center mt-5 pb-5">
+      <!--NHS tool start-->
+      <iframe title="NHS.UK Live Well widget" src="/widgets/live-well?uid=0c9fb990-dd5f-11ee-96db-59612fb32c36" width="100%" height="400px" style="border: solid 1px #ccc; max-width: 600px;"></iframe>
+      <!--NHS tool end-->
+  </div>
+</div>
+
+{% include 'endpage.html' %}
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include 'navbar.html' %}
+<style>
+    .errorlist {
+      color: red;
+    }
+</style>
+<div class="container" style="padding-top: 150px; padding-bottom: 100px;">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="text-center">Register</h2>
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+                </div>
+              {% endfor %}
+            {% endif %}
+            <form method="POST" class="form-group" id="registerForm">
+              {% csrf_token %}
+              <div class="form-group mb-3">
+                <input type="text" name="username" class="form-control" placeholder="Username (only letters, numbers, and @/./+/-/_ characters)" required>
+                {% if register_form.username.errors %}
+                  <div class="errorlist">{{ register_form.username.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="form-group mb-3">
+                <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+                {% if register_form.first_name.errors %}
+                  <div class="errorlist">{{ register_form.first_name.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="form-group mb-3">
+                <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+                {% if register_form.last_name.errors %}
+                  <div class="errorlist">{{ register_form.last_name.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="form-group mb-3">
+                <input type="email" name="email" class="form-control" placeholder="Email" required>
+                {% if register_form.email.errors %}
+                  <div class="errorlist">{{ register_form.email.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="form-group mb-3">
+                <input type="password" name="password1" id="password1" class="form-control" placeholder="Password" required>
+                <div id="password1Error" style="color: red;"></div>
+                {% if register_form.password1.errors %}
+                  <div class="errorlist">{{ register_form.password1.errors }}</div>
+                {% endif %}
+                <ul style="color: rgb(121, 121, 121); font-size: 12px; padding-left: 15px;">
+                  <li>Password can't be too similar to the users other personal information or username.</li>
+                  <li>Password must contain at least 8 characters.</li>
+                  <li>Password can't be a commonly used password.</li>
+                  <li>Password can't be entirely numeric.</li>
+                </ul>
+              </div>
+              <div class="form-group mb-3">
+                <input type="password" name="password2" class="form-control" placeholder="Confirm Password" required>
+                {% if register_form.password2.errors %}
+                  <div class="errorlist">{{ register_form.password2.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="termsAndConditions" name="termsAndConditions" required>
+                <label class="form-check-label" for="termsAndConditions">
+                  I accept the <a href="{% url 'terms_and_conditions' %}">terms and conditions</a> and <a href="{% url 'privacypolicy' %}">privacy policy</a>
+                </label>
+              </div>
+
+              <p>Already have an account? <a href="{% url 'login' %}">Log In Now</a></p>
+
+              <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+
+            <script>
+              document.getElementById('registerForm').addEventListener('submit', function(event) {
+                var password1 = document.getElementById('password1');
+                var password1Error = document.getElementById('password1Error');
+              
+                // Clear previous error message
+                password1Error.textContent = '';
+              
+                // Perform validation
+                if (password1.value.length < 8) {
+                  // Prevent form from being submitted
+                  event.preventDefault();
+              
+                  // Display error message
+                  password1Error.textContent = 'Password must be at least 8 characters long.';
+              
+                  // Keep form data
+                  var formData = new FormData(event.target);
+                  password1.value = formData.get('password1');
+                }
+              });
+              
+              // success message timer
+              window.onload = function() {
+                setTimeout(function() {
+                  var element = document.getElementById('successMessage');
+                  if(element) {
+                    element.style.display = 'none';
+                  }
+                }, 5000); // 5000ms = 5s
+              };
+              </script>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+{% include 'endpage.html' %}
+{% endblock %}

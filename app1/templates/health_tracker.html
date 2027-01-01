@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Health Tracker{% endblock %}
+{% block content %}
+<style>
+    .other-field {
+        display: none;
+    }
+</style>
+{% include 'navbar.html' %}
+{% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<div class="container" style="padding-top: 150px; padding-bottom: 130px;">
+    <div class="card mx-auto rounded" style="max-width: 500px; padding: 20px; ">
+        <h2 class="text-center">Health Tracker</h2>
+        <p class="text-center">Please enter your symptoms and other health details.</p>
+        {% if request.user.is_authenticated %}
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+            <form method="post">
+              {% csrf_token %}
+              {% for field in form %}
+              <div class="form-group mb-3{% if field.name == 'other_symptom' or field.name == 'other_body_part' %} other-field{% endif %}" id="{{ field.name }}">
+                  {{ field.label_tag }}
+                  {% if field.field.widget.input_type == 'select' %}
+                      {{ field|add_class:"form-select" }}
+                  {% else %}
+                      {{ field|add_class:"form-control" }}
+                  {% endif %}
+                  {% if field.help_text %}
+                  <small class="form-text text-muted">{{ field.help_text }}</small>
+                  {% endif %}
+                  {% for error in field.errors %}
+                  <div class="invalid-feedback">
+                      {{ error }}
+                  </div>
+                  {% endfor %}
+              </div>
+              {% endfor %}
+              <div class="text-center">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+          </form>
+        {% else %}
+            <div class="card">
+                <div class="card-body">
+                    To use the health tracker, please <a href="{% url 'login' %}">log in</a>.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+<script>
+    document.getElementById('id_symptom').addEventListener('change', function() {
+        if (this.value === 'other') {
+            document.getElementById('other_symptom').style.display = 'block';
+        } else {
+            document.getElementById('other_symptom').style.display = 'none';
+        }
+    });
+
+    document.getElementById('id_body_part').addEventListener('change', function() {
+        if (this.value === 'other') {
+            document.getElementById('other_body_part').style.display = 'block';
+        } else {
+            document.getElementById('other_body_part').style.display = 'none';
+        }
+    });
+</script>
+{% include 'endpage.html' %}
+{% endblock %}

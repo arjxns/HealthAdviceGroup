@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  {% include 'navbar.html' %}
+
+  <style>
+    .redirect-button {
+      position: absolute;
+      top: 130px;
+      right: 10px;
+    }
+  
+    #image-container {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px; /* Adjust as needed */
+      padding-bottom: 100px; /* Adjust as needed */
+    }
+  </style>
+  
+
+  <a href="/weathertracker" class="btn btn-primary redirect-button">Click here to track Weather</a>
+
+  <div class="container" style="padding-top: 150px;">
+    <div class="row justify-content-center">
+      <div class="col-6">
+        <h1 class="text-center">Air Quality</h1>
+        <p class="text-center">Enter the name of the city you wish to view the air quality of:</p>
+        <form id="air-quality-form" class="form-group text-center">
+          <input type="text" id="city" class="form-control" placeholder="Enter a city">
+          <button type="submit" class="btn btn-primary mt-2">Get Air Quality</button>
+        </form>
+        <div id="location-message" class="text-center mt-4"></div>
+        <div id="error-message" class="text-center mt-4" style="display: none; color: red;"></div>
+      </div>
+    </div>
+    <div id="air-quality-results"></div>
+
+    <!-- Image Container -->
+    <div id="image-container">
+      <img src="{% static '/images/aqiscale.JPG' %}" alt="Your Image" style="max-width: 100%;">
+    </div>
+
+    {% block extra_js %}
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          document.getElementById('air-quality-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            var city = document.getElementById('city').value;
+            city = city.charAt(0).toUpperCase() + city.slice(1); // Capitalize the first letter of the city
+            var airQualityResultsDiv = document.getElementById('air-quality-results');
+
+            // Clear the air quality results div
+            airQualityResultsDiv.innerHTML = '';
+
+            fetch('https://api.waqi.info/feed/' + city + '/?token=e38eefa28ee515ae7720837fce86a3f12c0674c7')
+              .then(response => response.json())
+              .then(data => {
+
+                // Set the location message
+                if (data.data.city) {
+                  var capitalizedCity = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+                  document.getElementById('location-message').textContent = 'You are currently viewing the air quality for ' + capitalizedCity;
+                }
+
+                // Check if the necessary data is present
+                if (!data.data || data.data.aqi === undefined) {
+                  airQualityResultsDiv.innerHTML = '<div style="color: red; text-align: center;">No air quality data available for ' + city + '</div>';
+                  document.getElementById('location-message').textContent = ''; // Clear the location message
+                  document.getElementById('city').value = '';
+                  return;
+                }
+
+                var aqi = data.data.aqi;
+                var aqiColor = '#539C33'; // Green
+                  if (aqi > 50) {
+                    aqiColor = '#FFCC00'; // Yellow
+                  }
+                  if (aqi > 100) {
+                    aqiColor = '#FF5733'; // Orange
+                  }
+                  if (aqi > 150) {
+                    aqiColor = '#FF0000'; // Red
+                  }
+                  if (aqi > 200) {
+                    aqiColor = '#603986'; // Purple
+                  }
+                  if (aqi > 300) {
+                    aqiColor = '#800000'; // Maroon
+                  }
+
+
+                // Set the precaution message and emoji
+                var precautionMessage;
+                var emoji;
+                if (aqi <= 50) {
+                  precautionMessage = 'Air quality is considered satisfactory, and air pollution poses little or no risk.';
+                  emoji = '😊';
+                } else if (aqi <= 100) {
+                  precautionMessage = 'Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution.';
+                  emoji = '😐';
+                } else if (aqi <= 150) {
+                  precautionMessage = 'Members of sensitive groups may experience health effects. The general public is not likely to be affected.';
+                  emoji = '😷';
+                } else if (aqi <= 200) {
+                  precautionMessage = 'Everyone may begin to experience health effects; members of sensitive groups may experience more serious health effects.';
+                  emoji = '🤢';
+                } else if (aqi <= 300) {
+                  precautionMessage = 'Health warnings of emergency conditions. The entire population is more likely to be affected.';
+                  emoji = '🤮';
+                } else {
+                  precautionMessage = 'Health alert: everyone may experience more serious health effects.';
+                  emoji = '💀';
+                }
+
+                // Get other measurements
+                var co = data.data.iaqi.co?.v;
+                var no2 = data.data.iaqi.no2?.v;
+                var o3 = data.data.iaqi.o3?.v;
+                var pm10 = data.data.iaqi.pm10?.v;
+                var pm25 = data.data.iaqi.pm25?.v;
+
+                // Create HTML for the current air quality
+                var currentAirQualityHtml = `
+                  <div class="card mx-auto mb-4" style="width: 20rem; background-color: ${aqiColor}; color: white; margin-top: 20px;">
+                    <div class="card-body text-center">
+                      <h2 class="card-title">Current Air Quality in ${city}:</h2>
+                      <p class="card-text">AQI (Air Quality Index): ${aqi}</p>
+                      ${co ? `<p class="card-text">CO (Carbon Monoxide): ${co}</p>` : ''}
+                      ${no2 ? `<p class="card-text">NO2 (Nitrogen Dioxide): ${no2}</p>` : ''}
+                      ${o3 ? `<p class="card-text">O3 (Ozone): ${o3}</p>` : ''}
+                      ${pm10 ? `<p class="card-text">PM10 (Particulate Matter < 10µm): ${pm10}</p>` : ''}
+                      ${pm25 ? `<p class="card-text">PM2.5 (Particulate Matter < 2.5µm): ${pm25}</p>` : ''}
+                      <p class="card-text">Precaution: ${precautionMessage} ${emoji}</p>
+                    </div>
+                  </div>
+                `;
+
+
+                // Insert the HTML into the air-quality-results div
+                airQualityResultsDiv.innerHTML = currentAirQualityHtml;
+
+                // Clear the form field
+                document.getElementById('city').value = '';
+              });
+          });
+        });
+      </script>
+    {% endblock %}
+  {% include 'endpage.html' %}
+{% endblock %}

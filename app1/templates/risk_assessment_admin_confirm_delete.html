@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Delete Risk Assessment</h2>
+  <p>Are you sure you want to delete the risk assessment for {{ object.first_name }} {{ object.last_name }}?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+  </form>
+{% endblock %}

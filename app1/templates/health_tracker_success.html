@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{%include 'navbar.html'%}
+    <div class="alert alert-success d-flex align-items-center justify-content-center" style="height: 100vh;">
+        <div>
+            Your Symptoms Saved Successfully! <a href="{% url 'home' %}">Click Home</a> to return to the Home page or <a href="{% url 'my_health' %}">click Health History</a> to view your health history. 
+        </div>
+    </div>
+{%include 'endpage.html'%}
+{% endblock %}

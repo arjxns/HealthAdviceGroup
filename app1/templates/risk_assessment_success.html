@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{%include 'navbar.html'%}
+    <div class="alert alert-success d-flex align-items-center justify-content-center" style="height: 100vh;">
+        <div>
+            Risk Assessment Booked Successfully! <a href="{% url 'home' %}">Click Home</a> to return to the Home page or <a href="{% url 'my_bookings' %}">click My Bookings</a> to view your bookings.
+        </div>
+    </div>
+{%include 'endpage.html'%}
+{% endblock %}

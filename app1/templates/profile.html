@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+{% include 'navbar.html' %}
+<div class="container mt-5 d-flex justify-content-center align-items-center" style="height: 75vh; padding-top: 100px;">
+    <div class="card text-center">
+        <div class="card-header">
+            <h1>Welcome, {{ user.username }}!</h1>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Profile Settings</h5>
+            <p class="card-text">Manage your profile settings here.</p>
+            <div class="d-flex flex-column align-items-center">
+                <a href="{% url 'my_bookings' %}" class="btn btn-primary mb-3">My Bookings</a>
+                <a href="{% url 'my_health' %}" class="btn btn-primary mb-3">My Health History</a>
+                <a href="{% url 'update_profile' %}" class="btn btn-primary mb-3">Edit Account</a>
+                <a href="{% url 'password_change' %}" class="btn btn-primary mb-3">Change Password</a>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                Accessibility Settings
+              </button>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="screenReaderSwitch">
+                    <label class="form-check-label" for="screenReaderSwitch">Screen Reader</label>
+                  </div>
+                </li>
+                <li>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="contrastInverterSwitch">
+                    <label class="form-check-label" for="contrastInverterSwitch">Contrast Inverter</label>
+                  </div>
+                </li>
+                <li>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="magnifyingGlassSwitch">
+                    <label class="form-check-label" for="magnifyingGlassSwitch">Magnifying Glass Hover</label>
+                  </div>
+                </li>
+              </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'endpage.html' %}
+{% endblock content %}

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% include 'navbar.html' %}
+  
+  <style>
+    .redirect-button {
+      position: absolute;
+      top: 130px;
+      right: 10px;
+    }
+  </style>
+
+  <a href="{% url 'airquality_tracker' %}" class="btn btn-primary redirect-button">Click here to track Air Quality</a>
+
+  <div class="container" style="padding-top: 150px; padding-bottom: 50px;">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <h1 class="text-center">Weather</h1>
+        <p class="text-center">Enter the name of the city you wish to view the weather of:</p>
+        <form id="weather-form" class="form-group text-center">
+          <input type="text" id="city" class="form-control" placeholder="Enter a city">
+          <button type="submit" class="btn btn-primary mt-2">Get Weather</button>
+        </form>
+        <!-- Add padding to the location info div -->
+        <div id="location-info" class="text-center mt-2" style="padding-top: 20px; padding-bottom: 20px;"></div>
+        <div id="weather-results" class="d-flex justify-content-between flex-nowrap overflow-auto mt-4 px-0"></div>
+        <!-- Add padding to the details box -->
+        <div id="details-box" class="mt-4" style="display: none; padding-top: 20px; padding-bottom: 20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  {% block extra_js %}
+  <script>
+    var forecastDays;
+    var currentDetailsIndex = null;
+  
+    function ordinalSuffix(i) {
+      var j = i % 10,
+          k = i % 100;
+      if (j == 1 && k != 11) {
+          return i + "st";
+      }
+      if (j == 2 && k != 12) {
+          return i + "nd";
+      }
+      if (j == 3 && k != 13) {
+          return i + "rd";
+      }
+      return i + "th";
+    }
+  
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('weather-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+  
+        var city = document.getElementById('city').value;
+        var weatherResultsDiv = document.getElementById('weather-results');
+        var detailsBox = document.getElementById('details-box');
+  
+        detailsBox.style.display = 'none';
+        weatherResultsDiv.innerHTML = ''; // Clear the weather results div
+  
+        fetch('https://api.weatherapi.com/v1/forecast.json?key=914ee79c2a2144f1b72121824240903&q=' + city + '&days=7')
+          .then(response => response.json())
+          .then(data => {
+            if (!data.current || !data.forecast) {
+              document.getElementById('location-info').innerHTML = '<div style="color: red; text-align: center;">No weather data available for ' + city + '</div>';
+              return;
+            }
+  
+            // Update the new div with the location information
+            document.getElementById('location-info').innerHTML = 'You are currently viewing the weather forecast for ' + data.location.name + ', ' + data.location.country;
+  
+            forecastDays = data.forecast.forecastday;
+            var forecastHtml = '';
+  
+            forecastDays.forEach((day, index) => {
+              var isToday = index === 0;
+              var date = new Date(day.date);
+              var formattedDate = ordinalSuffix(date.getDate()) + ' ' + date.toLocaleString('en-US', { month: 'long' });
+  
+              forecastHtml += `
+                <div class="card mb-4" style="width: 14rem; height: 11rem; padding: 1rem; margin: 0.5rem;" id="day-${index}" onclick="showDetails(${index})">
+                  <div class="card-body text-center">
+                    <h2 class="card-title" style="font-size: 1.5rem;">${formattedDate}</h2>
+                    <div class="d-flex align-items-center justify-content-center">
+                      <img src="${isToday ? data.current.condition.icon : day.day.condition.icon}" alt="Weather icon" style="height: 50px;">
+                      <h2 class="card-text ml-2" style="font-size: 1.5rem;">${isToday ? data.current.temp_c : day.day.avgtemp_c}°C</h2>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+  
+            weatherResultsDiv.innerHTML += forecastHtml;
+            document.getElementById('city').value = '';
+          });
+      });
+    });
+  
+    function showDetails(index) {
+      var detailsBox = document.getElementById('details-box');
+      var dayCards = document.querySelectorAll('.card.mb-4');
+      var day = forecastDays[index];
+      var isToday = index === 0;
+      var date = new Date(day.date);
+      var formattedDate = ordinalSuffix(date.getDate()) + ' ' + date.toLocaleString('en-US', { month: 'long' }) + ' ' + date.getFullYear();
+
+      // Reset background color for all day cards
+      dayCards.forEach(card => {
+        card.style.backgroundColor = '';
+      });
+
+      if (currentDetailsIndex === index) {
+        detailsBox.style.display = 'none';
+        currentDetailsIndex = null;
+        return;
+      }
+
+    // Highlight the clicked day card
+    dayCards[index].style.backgroundColor = '#ccc';
+
+      var detailsHtml = `
+        <div class="card" style="width: 100%;">
+          <div class="card-body">
+            <h2 class="card-title">${formattedDate} <img src="${day.day.condition.icon}" alt="Weather icon" style="height: 50px;"></h2>
+            <p>${isToday ? 'Live' : 'Upcoming'}</p>
+            <div class="row">
+              <div class="col">
+                <p><strong>Live Temperature:</strong> ${isToday ? `${day.day.avgtemp_c} °C` : 'Available on ' + formattedDate}</p>
+                <p><strong>Average Humidity:</strong> ${day.day.avghumidity}%</p>
+                <p><strong>Max Wind Speed:</strong> ${day.day.maxwind_mph} mph</p>
+                <p><strong>Min Temperature:</strong> ${day.day.mintemp_c} °C</p>
+              </div>
+              <div class="col">
+                <p><strong>Average Temperature:</strong> ${day.day.avgtemp_c} °C</p>
+                <p><strong>Max Temperature:</strong> ${day.day.maxtemp_c} °C</p>
+                <p><strong>Total Precipitation:</strong> ${day.day.totalprecip_mm} mm</p>
+                <p><strong>UV Index:</strong> ${day.day.uv}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      detailsBox.innerHTML = detailsHtml;
+      detailsBox.style.display = 'block';
+      currentDetailsIndex = index;
+    }
+  </script>
+  {% endblock %}
+  {% include 'endpage.html' %}
+{% endblock %}
